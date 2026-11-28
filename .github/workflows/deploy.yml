@@ -1,0 +1,26 @@
+name: Deploy (via central workflow)
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Environment to run against
+        required: true
+        default: e2e
+        type: choice
+        options: [e2e, other]
+
+permissions: {}
+
+jobs:
+  deploy:
+    uses: mike-guy/ffic-t2-central/.github/workflows/terraform-deploy.yml@v1.0.0
+    with:
+      environment: ${{ inputs.environment }}
+      client-id: ${{ vars.AZURE_CLIENT_ID }}
+      tenant-id: ${{ vars.AZURE_TENANT_ID }}
+      subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      resource-group: ${{ vars.AZURE_RESOURCE_GROUP }}
+    permissions:
+      id-token: write
+      contents: read

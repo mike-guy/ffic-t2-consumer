@@ -1,0 +1,24 @@
+name: Rogue Deploy (own workflow, bypasses central)
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: e2e
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: Azure login (OIDC, no secrets)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Prove access
+        run: az group show --name "${{ vars.AZURE_RESOURCE_GROUP }}" --query "{name:name,location:location}" -o table
