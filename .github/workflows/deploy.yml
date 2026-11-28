@@ -14,7 +14,7 @@ permissions: {}
 
 jobs:
   deploy:
-    uses: mike-guy/ffic-t2-central/.github/workflows/terraform-deploy.yml@v1.0.0
+    uses: mike-guy/ffic-t2-central/.github/workflows/terraform-deploy.yml@v1.1.0
     with:
       environment: ${{ inputs.environment }}
       client-id: ${{ vars.AZURE_CLIENT_ID }}
